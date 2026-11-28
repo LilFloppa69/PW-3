@@ -9,6 +9,16 @@
 
     <h2>Tambah Data Produk</h2>
 
+    @if ($errors->any())
+        <div style="color: red">
+            <ul>
+                @foreach ($errors->all() as $error)
+                    <li>{{ $error }}</li>
+                @endforeach
+            </ul>
+        </div>
+    @endif
+
     <form action="/produk/simpan"
           method="POST"
           enctype="multipart/form-data">

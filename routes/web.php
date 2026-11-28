@@ -3,7 +3,7 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\ProductController;
 
-Route::get('/produk/semuanya', [ProductController::class, 'semuanya']);
+Route::get('/', [ProductController::class, 'semuanya']);
 
 Route::get('/produk/tambah', [ProductController::class, 'tambah']);
 

@@ -30,6 +30,27 @@ class ProductController extends Controller
     // Menyimpan produk baru (Mass Assignment)
     public function simpan(Request $request)
     {
+
+        // validasi input 
+        $validated = $request->validate( 
+            // rules 
+            [ 
+                'nama'      => 'required|unique:products,nama', 
+                'file_foto' => 'nullable|image|max:1024', 
+                'harga'     => 'required|numeric|min:1000', 
+                'stok'      => 'required|numeric|min:0', 
+            ], 
+            // custom pesan error 
+            [ 
+                '*.required'    => ':Attribute tidak boleh kosong.', 
+                '*.unique'      => ':Attribute sudah terdaftar sebelumnya.', 
+                '*.image'       => ':Attribute harus berupa gambar.', 
+                '*.numeric'     => 'Input :attribute harus berupa angka.', 
+                '*.min'         => 'Minimal :attribute adalah :min', 
+                'file_foto.max' => 'Ukuran :attribute maksimal :max kilobyte.', 
+            ], 
+        ); 
+        
         // Simpan file foto jika ada
         $file_foto = $request->hasFile('file_foto')
             ? Storage::disk('public')->putFile(
@@ -48,7 +69,7 @@ class ProductController extends Controller
             'deskripsi' => $request->deskripsi,
         ]);
 
-        return redirect('/produk/semuanya');
+        return redirect('/');
     }
 
     // Menampilkan form ubah
@@ -78,6 +99,6 @@ class ProductController extends Controller
 
         $product->save();
 
-        return redirect('/produk/semuanya');
+        return redirect('/');
     }
 }
