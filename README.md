@@ -1,213 +1,331 @@
-# Aplikasi Manajemen Produk
+# Aplikasi Manajemen Produk --- Laravel
 
-**Aplikasi CRUD Produk Berbasis Laravel**
+Aplikasi web sederhana untuk mengelola data produk menggunakan Laravel.
+README ini berisi panduan menjalankan project dari repository GitHub
+maupun file ZIP.
 
-```{=html}
-<p>
-```
-`<img src="https://img.shields.io/badge/Laravel-PHP-red?logo=laravel" alt="Laravel">`{=html}
-`<img src="https://img.shields.io/badge/Database-MySQL%20%2F%20SQLite-blue" alt="Database">`{=html}
-`<img src="https://img.shields.io/badge/Status-Development-yellow" alt="Status">`{=html}
-```{=html}
-</p>
-```
-Aplikasi web untuk mengelola data produk, mulai dari menampilkan,
-menambahkan, mengubah, hingga menghapus data produk.
-:::📌 Fitur
-- Menampilkan seluruh data produk.
-- Menambahkan produk baru.
-- Mengubah informasi produk.
-- Menghapus produk.
-- Mengelola harga dan status ketersediaan produk.
-- Menampilkan data produk dari database.
-🛠️ Teknologi
-  Teknologi        Keterangan
-  Laravel          Framework backend
-PHP              Bahasa pemrograman
-Blade            Template halaman
-MySQL / SQLite   Database (sesuaikan konfigurasi project)
-Composer         Dependency manager PHP
-Node.js & npm    Pengelolaan asset frontend, jika digunakan
-📋 Persyaratan
-Pastikan perangkat sudah memasang:
-- PHP sesuai versi yang didukung project.
-- Composer.
-- Database MySQL atau SQLite.
-- Node.js dan npm (jika project menggunakan Vite atau asset frontend).
-- Git (opsional, jika mengambil project dengan git clone).
-Periksa instalasi:
+## Fitur
+
+-   Menampilkan daftar produk.
+-   Menambahkan produk.
+-   Mengubah data produk.
+-   Menyimpan informasi produk:
+    -   Nama produk
+    -   Harga
+    -   Stok
+    -   Status ketersediaan
+    -   Foto produk
+    -   Deskripsi
+-   Mengunggah foto produk ke storage Laravel.
+
+## Teknologi
+
+  Komponen           Versi / Teknologi
+  ------------------ ----------------------------
+  Framework          Laravel 13.44.1
+  PHP                8.4.24
+  Database           SQLite
+  ORM                Eloquent
+  Template           Blade
+  Penyimpanan foto   Laravel Storage (`public`)
+
+Versi di atas adalah lingkungan yang digunakan saat project
+dikembangkan. Versi PHP, Composer, dan Node.js yang kompatibel perlu
+tersedia di komputer sebelum instalasi.
+
+## Persyaratan
+
+Pastikan perangkat sudah memiliki:
+
+1.  PHP 8.4.x.
+2.  Composer.
+3.  SQLite dan ekstensi PHP `pdo_sqlite`.
+4.  Node.js dan npm (diperlukan jika project menggunakan Vite atau asset
+    frontend).
+5.  Git (jika mengambil project dengan `git clone`).
+
+Periksa instalasi melalui terminal:
+
+``` bash
 php -v
 composer -V
 node -v
 npm -v
 git --version
-⬇️ Cara Mengunduh Project
-Pilihan 1 --- Clone repository GitHub
-Buka terminal, kemudian jalankan:
+```
+
+## Cara Mendapatkan Project
+
+### Opsi A --- Clone dari GitHub
+
+Buka terminal, lalu jalankan:
+
+``` bash
 git clone https://github.com/USERNAME/NAMA-REPOSITORY.git
-Masuk ke folder project:
 cd NAMA-REPOSITORY
-Ganti USERNAME dan NAMA-REPOSITORY sesuai repository GitHub.
-Pilihan 2 --- Download ZIP
-1. Buka repository project di GitHub.
-2. Klik tombol Code.
-3. Pilih Download ZIP.
-4. Ekstrak file ZIP.
-5. Buka terminal pada folder hasil ekstrak yang berisi file artisan
-   dan composer.json.
-⚙️ Instalasi dan Setup
-1. Install dependency Laravel
+```
+
+Ganti `USERNAME` dan `NAMA-REPOSITORY` sesuai alamat repository GitHub
+milik project.
+
+### Opsi B --- Download ZIP dari GitHub
+
+1.  Buka halaman repository GitHub.
+2.  Klik tombol **Code**.
+3.  Pilih **Download ZIP**.
+4.  Ekstrak ZIP ke folder kerja.
+5.  Buka terminal pada folder hasil ekstrak, yaitu folder yang berisi
+    file `artisan`, `composer.json`, dan `package.json`.
+
+> Jangan menjalankan perintah instalasi dari folder di luar project.
+> Pastikan terminal sudah berada di folder utama Laravel.
+
+## Instalasi dan Setup
+
+Perintah berikut menggunakan PowerShell pada Windows. Jika menggunakan
+terminal lain, sesuaikan perintah penyalinan file dan pembuatan
+database.
+
+### 1. Install dependency PHP
+
+``` bash
 composer install
-2. Buat file environment
-Salin file .env.example menjadi .env.
+```
 
-Windows PowerShell:
+### 2. Buat file environment
+
+Jika file `.env` belum tersedia, salin `.env.example`:
+
+``` powershell
 Copy-Item .env.example .env
-Linux / macOS:
-cp .env.example .env
-3. Buat application key
-php artisan key:generate
-4. Konfigurasi database
-Buka file .env, lalu sesuaikan konfigurasi database dengan database
-yang digunakan.
+```
 
-Contoh konfigurasi MySQL:
-DB_CONNECTION=mysql
-DB_HOST=127.0.0.1
-DB_PORT=3306
-DB_DATABASE=nama_database
-DB_USERNAME=root
-DB_PASSWORD=
-Buat database dengan nama yang sama melalui phpMyAdmin, MySQL client,
-atau perangkat pengelola database yang digunakan.
+Jangan mengganti `.env.example` dengan file `.env` milik komputer lain.
+File `.env` berisi konfigurasi lokal dan tidak seharusnya diunggah ke
+repository publik.
 
-Alternatif SQLite:
+### 3. Atur database SQLite
 
-Buat file database/database.sqlite, lalu atur .env:
+Pastikan folder `database` tersedia. Buat file database jika belum ada:
+
+``` powershell
+if (!(Test-Path "database/database.sqlite")) {
+    New-Item -ItemType File -Path "database/database.sqlite" | Out-Null
+}
+```
+
+Buka file `.env`, lalu pastikan konfigurasi database menggunakan SQLite:
+
+``` dotenv
 DB_CONNECTION=sqlite
 DB_DATABASE=database/database.sqlite
-Gunakan salah satu konfigurasi database yang sesuai dengan project.
-5. Jalankan migration
+```
+
+Jika project sudah memiliki konfigurasi SQLite yang menunjuk ke lokasi
+database yang benar, pertahankan konfigurasi tersebut.
+
+### 4. Buat application key
+
+``` bash
+php artisan key:generate
+```
+
+### 5. Jalankan migration
+
+``` bash
 php artisan migrate
-Perintah tersebut membuat tabel berdasarkan file migration yang
-tersedia.
-6. Buat symbolic link storage (jika fitur upload gambar digunakan)
+```
+
+Perintah ini membuat tabel database sesuai file migration project.
+
+Untuk memeriksa status migration:
+
+``` bash
+php artisan migrate:status
+```
+
+### 6. Buat symbolic link untuk foto produk
+
+``` bash
 php artisan storage:link
-7. Install dan build asset frontend (jika tersedia package.json)
+```
+
+Langkah ini diperlukan agar file yang disimpan pada disk `public` dapat
+diakses melalui folder `public/storage`.
+
+### 7. Install dan build asset frontend
+
+Jika repository memiliki `package.json`, jalankan:
+
+``` bash
 npm install
 npm run build
-Untuk menjalankan Vite dalam mode development:
+```
+
+Untuk mode pengembangan frontend, jalankan perintah berikut di terminal
+terpisah:
+
+``` bash
 npm run dev
-8. Jalankan aplikasi Laravel
+```
+
+### 8. Jalankan aplikasi
+
+``` bash
 php artisan serve
-Buka browser dan akses:
+```
+
+Buka alamat berikut di browser:
+
+``` text
 http://127.0.0.1:8000
-🗂️ Struktur Folder Laravel
-nama-project/
+```
+
+Jika menggunakan Laravel Herd dan domain lokal sudah dikonfigurasi,
+aplikasi juga dapat diakses melalui domain lokal yang telah ditentukan.
+
+## Route Utama
+
+  Method   URL                        Fungsi
+  -------- -------------------------- --------------------------------
+  GET      `/produk/semuanya`         Menampilkan semua produk
+  GET      `/produk/tambah`           Menampilkan form tambah produk
+  POST     `/produk/simpan`           Menyimpan produk baru
+  GET      `/produk/{product}/ubah`   Menampilkan form edit produk
+  PUT      `/produk/{product}/ubah`   Memperbarui data produk
+
+Untuk melihat seluruh route yang terdaftar:
+
+``` bash
+php artisan route:list
+```
+
+## Struktur File Penting
+
+``` text
+project-laravel/
 ├── app/
 │   ├── Http/
 │   │   └── Controllers/
+│   │       └── ProductController.php
 │   └── Models/
+│       └── Product.php
 ├── database/
 │   ├── migrations/
-│   └── seeders/
+│   └── database.sqlite
 ├── public/
+│   └── storage/
 ├── resources/
 │   └── views/
+│       └── product/
+│           ├── all.blade.php
+│           ├── create.blade.php
+│           └── edit.blade.php
 ├── routes/
 │   └── web.php
 ├── storage/
+│   └── app/
+│       └── public/
 ├── .env.example
 ├── artisan
 ├── composer.json
 └── package.json
-Struktur di atas merupakan gambaran umum. Nama controller, model, dan
-file Blade mengikuti struktur project yang sebenarnya.
-🧭 Route Aplikasi
-Contoh route yang dapat digunakan pada fitur produk (sesuaikan dengan
-routes/web.php di project):
+```
 
-  Method   URL                    Kegunaan
-  GET      /produk/semuanya     Menampilkan seluruh produk
-GET      /produk/tambah       Menampilkan form tambah produk
-POST     /produk/simpan       Menyimpan produk baru
-GET      /produk/{id}/ubah    Menampilkan form ubah produk
-PUT      /produk/{id}/ubah    Memperbarui data produk
-DELETE   /produk/{id}/hapus   Menghapus produk
+Struktur di atas menunjukkan file-file utama yang digunakan. Folder atau
+file lain dapat tersedia sesuai isi repository.
 
-Untuk melihat route yang benar-benar terdaftar pada project:
-php artisan route:list
-🧰 Perintah yang Sering Digunakan
-# Menjalankan server lokal
-php artisan serve
+## Perintah Laravel yang Berguna
 
+``` bash
 # Melihat daftar route
 php artisan route:list
-
-# Menjalankan migration
-php artisan migrate
 
 # Melihat status migration
 php artisan migrate:status
 
-# Membersihkan cache Laravel
+# Membersihkan cache konfigurasi dan aplikasi
 php artisan optimize:clear
 
-# Membuat symbolic link storage
+# Membuat ulang symbolic link storage
 php artisan storage:link
-<blockquote>
-<strong>{=html}Perhatian:`</strong>`{=html} Jangan menjalankan
-<code>{=html}php artisan migrate:fresh`</code>`{=html} pada database
-yang berisi data penting. Perintah tersebut menghapus seluruh tabel
-sebelum menjalankan migration kembali.
-</blockquote>
-❗ Troubleshooting
-<details>
-<summary>
-<strong>{=html}Error koneksi database`</strong>`{=html}
-</summary>
-- Pastikan service database sudah berjalan.
-  - Periksa nama database, username, dan password pada file .env.
-  - Pastikan database sudah dibuat.
-  - Jalankan php artisan optimize:clear setelah mengubah
-    konfigurasi.
-</details>
-<details>
-<summary>
-<strong>{=html}File gambar tidak tampil`</strong>`{=html}
-</summary>
-Jika project menggunakan Laravel public storage, jalankan:
-  php artisan storage:link
-Pastikan file gambar tersimpan pada lokasi storage yang sesuai dan URL
-gambar pada Blade sudah benar.
-</details>
-<details>
-<summary>
-<strong>{=html}Folder vendor tidak ditemukan`</strong>`{=html}
-</summary>
+
+# Menjalankan server lokal
+php artisan serve
+```
+
+> **Perhatian:** Hindari `php artisan migrate:fresh` pada database yang
+> berisi data penting. Perintah tersebut menghapus seluruh tabel sebelum
+> menjalankan migration ulang.
+
+## Troubleshooting
+
+### Database tidak ditemukan
+
+Pastikan file `database/database.sqlite` sudah dibuat dan `.env`
+menggunakan:
+
+``` dotenv
+DB_CONNECTION=sqlite
+DB_DATABASE=database/database.sqlite
+```
+
+Setelah mengubah `.env`, jalankan:
+
+``` bash
+php artisan optimize:clear
+php artisan migrate
+```
+
+### Foto produk tidak tampil
+
 Jalankan:
-  composer install
-</details>
-<details>
-<summary>
-<strong>{=html}Port 8000 sudah digunakan`</strong>`{=html}
-</summary>
-Jalankan Laravel dengan port lain:
-  php artisan serve --port=8001
-Kemudian buka http://127.0.0.1:8001.
-</details>
-🔐 Catatan Keamanan GitHub
-Jangan mengunggah file atau folder berikut ke repository publik:
-- .env
-- vendor/
-- node_modules/
-- Database lokal yang berisi data pribadi atau data produksi.
-Pastikan .env.example tersedia sebagai contoh konfigurasi dan tidak
-berisi password, token, atau informasi rahasia.
-👨‍💻 Pengembang
-Tuliskan nama pengembang atau anggota kelompok di bagian ini.
-::: {align="center"}
-`<sub>`{=html}README ini menggunakan HTML yang didukung GitHub Markdown.
-Sesuaikan konfigurasi database, route, dan fitur dengan source code
-project.`</sub>`{=html}
-:::
+
+``` bash
+php artisan storage:link
+```
+
+Pastikan foto tersimpan pada disk `public` dan file dapat ditemukan di
+`storage/app/public`.
+
+### Dependency tidak ditemukan
+
+Jalankan kembali:
+
+``` bash
+composer install
+npm install
+```
+
+Jika perubahan `.env` tidak terbaca, jalankan:
+
+``` bash
+php artisan optimize:clear
+```
+
+### Port 8000 sedang digunakan
+
+Jalankan Laravel pada port lain:
+
+``` bash
+php artisan serve --port=8001
+```
+
+Kemudian buka `http://127.0.0.1:8001`.
+
+## Catatan GitHub
+
+File dan folder berikut umumnya tidak perlu diunggah ke GitHub:
+
+-   `.env`
+-   `vendor/`
+-   `node_modules/`
+-   File database lokal yang berisi data pribadi atau data pengujian
+
+Pastikan `.env.example` tersedia dan tidak berisi password, token, atau
+informasi rahasia. Jika database awal diperlukan untuk demonstrasi,
+gunakan data contoh yang aman dan dokumentasikan cara membuatnya.
+
+## Lisensi
+
+Tambahkan informasi lisensi sesuai ketentuan pemilik project.
