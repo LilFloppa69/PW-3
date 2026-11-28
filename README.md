@@ -1,58 +1,214 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+::: {align="center"}
+# Aplikasi Manajemen Produk
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+**Aplikasi CRUD Produk Berbasis Laravel**
 
-## About Laravel
-
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
-
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
-
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
-
-## Learning Laravel
-
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
-
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
-
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
-
-## Agentic Development
-
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
-
-```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+```{=html}
+<p>
 ```
+`<img src="https://img.shields.io/badge/Laravel-PHP-red?logo=laravel" alt="Laravel">`{=html}
+`<img src="https://img.shields.io/badge/Database-MySQL%20%2F%20SQLite-blue" alt="Database">`{=html}
+`<img src="https://img.shields.io/badge/Status-Development-yellow" alt="Status">`{=html}
+```{=html}
+</p>
+```
+Aplikasi web untuk mengelola data produk, mulai dari menampilkan,
+menambahkan, mengubah, hingga menghapus data produk.
+:::📌 Fitur
+- Menampilkan seluruh data produk.
+- Menambahkan produk baru.
+- Mengubah informasi produk.
+- Menghapus produk.
+- Mengelola harga dan status ketersediaan produk.
+- Menampilkan data produk dari database.
+🛠️ Teknologi
+  Teknologi        Keterangan
+  Laravel          Framework backend
+PHP              Bahasa pemrograman
+Blade            Template halaman
+MySQL / SQLite   Database (sesuaikan konfigurasi project)
+Composer         Dependency manager PHP
+Node.js & npm    Pengelolaan asset frontend, jika digunakan
+📋 Persyaratan
+Pastikan perangkat sudah memasang:
+- PHP sesuai versi yang didukung project.
+- Composer.
+- Database MySQL atau SQLite.
+- Node.js dan npm (jika project menggunakan Vite atau asset frontend).
+- Git (opsional, jika mengambil project dengan git clone).
+Periksa instalasi:
+php -v
+composer -V
+node -v
+npm -v
+git --version
+⬇️ Cara Mengunduh Project
+Pilihan 1 --- Clone repository GitHub
+Buka terminal, kemudian jalankan:
+git clone https://github.com/USERNAME/NAMA-REPOSITORY.git
+Masuk ke folder project:
+cd NAMA-REPOSITORY
+Ganti USERNAME dan NAMA-REPOSITORY sesuai repository GitHub.
+Pilihan 2 --- Download ZIP
+1. Buka repository project di GitHub.
+2. Klik tombol Code.
+3. Pilih Download ZIP.
+4. Ekstrak file ZIP.
+5. Buka terminal pada folder hasil ekstrak yang berisi file artisan
+   dan composer.json.
+⚙️ Instalasi dan Setup
+1. Install dependency Laravel
+composer install
+2. Buat file environment
+Salin file .env.example menjadi .env.
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+Windows PowerShell:
+Copy-Item .env.example .env
+Linux / macOS:
+cp .env.example .env
+3. Buat application key
+php artisan key:generate
+4. Konfigurasi database
+Buka file .env, lalu sesuaikan konfigurasi database dengan database
+yang digunakan.
 
-## Contributing
+Contoh konfigurasi MySQL:
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=nama_database
+DB_USERNAME=root
+DB_PASSWORD=
+Buat database dengan nama yang sama melalui phpMyAdmin, MySQL client,
+atau perangkat pengelola database yang digunakan.
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+Alternatif SQLite:
 
-## Code of Conduct
+Buat file database/database.sqlite, lalu atur .env:
+DB_CONNECTION=sqlite
+DB_DATABASE=database/database.sqlite
+Gunakan salah satu konfigurasi database yang sesuai dengan project.
+5. Jalankan migration
+php artisan migrate
+Perintah tersebut membuat tabel berdasarkan file migration yang
+tersedia.
+6. Buat symbolic link storage (jika fitur upload gambar digunakan)
+php artisan storage:link
+7. Install dan build asset frontend (jika tersedia package.json)
+npm install
+npm run build
+Untuk menjalankan Vite dalam mode development:
+npm run dev
+8. Jalankan aplikasi Laravel
+php artisan serve
+Buka browser dan akses:
+http://127.0.0.1:8000
+🗂️ Struktur Folder Laravel
+nama-project/
+├── app/
+│   ├── Http/
+│   │   └── Controllers/
+│   └── Models/
+├── database/
+│   ├── migrations/
+│   └── seeders/
+├── public/
+├── resources/
+│   └── views/
+├── routes/
+│   └── web.php
+├── storage/
+├── .env.example
+├── artisan
+├── composer.json
+└── package.json
+Struktur di atas merupakan gambaran umum. Nama controller, model, dan
+file Blade mengikuti struktur project yang sebenarnya.
+🧭 Route Aplikasi
+Contoh route yang dapat digunakan pada fitur produk (sesuaikan dengan
+routes/web.php di project):
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+  Method   URL                    Kegunaan
+  GET      /produk/semuanya     Menampilkan seluruh produk
+GET      /produk/tambah       Menampilkan form tambah produk
+POST     /produk/simpan       Menyimpan produk baru
+GET      /produk/{id}/ubah    Menampilkan form ubah produk
+PUT      /produk/{id}/ubah    Memperbarui data produk
+DELETE   /produk/{id}/hapus   Menghapus produk
 
-## Security Vulnerabilities
+Untuk melihat route yang benar-benar terdaftar pada project:
+php artisan route:list
+🧰 Perintah yang Sering Digunakan
+# Menjalankan server lokal
+php artisan serve
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+# Melihat daftar route
+php artisan route:list
 
-## License
+# Menjalankan migration
+php artisan migrate
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+# Melihat status migration
+php artisan migrate:status
+
+# Membersihkan cache Laravel
+php artisan optimize:clear
+
+# Membuat symbolic link storage
+php artisan storage:link
+<blockquote>
+<strong>{=html}Perhatian:`</strong>`{=html} Jangan menjalankan
+<code>{=html}php artisan migrate:fresh`</code>`{=html} pada database
+yang berisi data penting. Perintah tersebut menghapus seluruh tabel
+sebelum menjalankan migration kembali.
+</blockquote>
+❗ Troubleshooting
+<details>
+<summary>
+<strong>{=html}Error koneksi database`</strong>`{=html}
+</summary>
+- Pastikan service database sudah berjalan.
+  - Periksa nama database, username, dan password pada file .env.
+  - Pastikan database sudah dibuat.
+  - Jalankan php artisan optimize:clear setelah mengubah
+    konfigurasi.
+</details>
+<details>
+<summary>
+<strong>{=html}File gambar tidak tampil`</strong>`{=html}
+</summary>
+Jika project menggunakan Laravel public storage, jalankan:
+  php artisan storage:link
+Pastikan file gambar tersimpan pada lokasi storage yang sesuai dan URL
+gambar pada Blade sudah benar.
+</details>
+<details>
+<summary>
+<strong>{=html}Folder vendor tidak ditemukan`</strong>`{=html}
+</summary>
+Jalankan:
+  composer install
+</details>
+<details>
+<summary>
+<strong>{=html}Port 8000 sudah digunakan`</strong>`{=html}
+</summary>
+Jalankan Laravel dengan port lain:
+  php artisan serve --port=8001
+Kemudian buka http://127.0.0.1:8001.
+</details>
+🔐 Catatan Keamanan GitHub
+Jangan mengunggah file atau folder berikut ke repository publik:
+- .env
+- vendor/
+- node_modules/
+- Database lokal yang berisi data pribadi atau data produksi.
+Pastikan .env.example tersedia sebagai contoh konfigurasi dan tidak
+berisi password, token, atau informasi rahasia.
+👨‍💻 Pengembang
+Tuliskan nama pengembang atau anggota kelompok di bagian ini.
+::: {align="center"}
+`<sub>`{=html}README ini menggunakan HTML yang didukung GitHub Markdown.
+Sesuaikan konfigurasi database, route, dan fitur dengan source code
+project.`</sub>`{=html}
+:::
