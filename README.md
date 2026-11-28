@@ -1,4 +1,3 @@
-::: {align="center"}
 # Aplikasi Manajemen Produk
 
 **Aplikasi CRUD Produk Berbasis Laravel**
